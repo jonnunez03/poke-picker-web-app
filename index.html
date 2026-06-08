@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poke Picker</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.obfuscated.js" defer></script>
+  </head>
+
+  <body class="theme-light">
+    <div class="page">
+      <header class="site-header">
+        <div class="hero">
+          <div class="hero-inner">
+            <p class="hero-kicker">Pokemon engagement app concept</p>
+            <div id="heroImg">
+              <img src="images/pokemon.png" alt="Pokemon Logo" />
+            </div>
+            <h1 class="hero-title">PICKER</h1>
+            <p class="hero-subtitle">
+              Favorites, quick quizzes, notes, and a guessing mode that guesses
+              you favorite pokemon.
+            </p>
+          </div>
+
+          <div class="theme-toggle" id="themeToggle">
+            <img
+              src="images/dark.png"
+              class="theme-icon"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link active" href="#" id="homeLink">HOME</a></li>
+            <li><a class="nav-link" href="#" id="featuresLink">FEATURES</a></li>
+            <li><a class="nav-link" href="#" id="aboutLink">ABOUT</a></li>
+            <li><a class="nav-link" href="#" id="contactLink">CONTACT</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="site-main">
+        <section id="home" class="panel section">
+          <div id="carouselWrapper" class="carousel-wrapper">
+            <div id="carouselTrack" class="carousel-track"></div>
+          </div>
+          <div id="caughtPokemon" class="hide"></div>
+          <h2 class="section-title">CATCH THAT POKEMON</h2>
+          <p class="section-lead">
+            Pick a number from 1 to 10. If it matches number, you caught a
+            pokemon above! It will be random unless you click one the Pokemon
+            you want to catch!
+          </p>
+
+          <div class="game">
+            <label class="label" for="guessInput">Lock in your number</label>
+            <input
+              class="input input-small"
+              type="text"
+              id="guessInput"
+              inputmode="numeric"
+            />
+
+            <button class="button button-accent" type="button" id="playBtn">
+              Throw a Poke Ball
+            </button>
+
+            <button
+              class="button button-accent hide"
+              type="button"
+              id="playAgainBtn"
+            >
+              Play Again
+            </button>
+
+            <p class="result" id="gameResult"></p>
+            <p id="pokemonUserWon"></p>
+          </div>
+        </section>
+
+        <section id="features" class="panel section hide">
+          <div class="section-header">
+            <h2 class="section-title">FEATURES</h2>
+            <p class="section-lead">Click a feature to view details.</p>
+          </div>
+
+          <div class="features-grid">
+            <aside class="features-menu" aria-label="Feature choices">
+              <button
+                type="button"
+                class="button button-ghost feature-btn active"
+                id="featFav"
+              >
+                Favorites Setup
+              </button>
+              <button
+                type="button"
+                class="button button-ghost feature-btn"
+                id="featQuiz"
+              >
+                Quick Quizzes
+              </button>
+              <button
+                type="button"
+                class="button button-ghost feature-btn"
+                id="feat20q"
+              >
+                Guess favorite Pokemon
+              </button>
+            </aside>
+
+            <article class="feature-card" aria-live="polite">
+              <div class="feature-media" id="featureMedia">Feature image</div>
+              <div class="feature-body">
+                <h3 class="feature-title" id="featureTitle">Favorites Setup</h3>
+                <p class="feature-text" id="featureText">
+                  Choose your favorite generation and starter, then lock in your
+                  all time favorite Pokemon.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="about" class="panel section hide">
+          <h2 class="section-title">ABOUT</h2>
+
+          <div class="two-col">
+            <div>
+              <p class="about-text">
+                Poke Picker is a fan focused app concept for choosing favorites,
+                taking quick quizzes, saving notes, and playing a guessing mode
+                that learns your taste.
+              </p>
+              <p class="about-text">
+                The goal is simple. Make Pokemon browsing feel personal and fun.
+              </p>
+            </div>
+
+            <div id="aboutImg" class="about-image">
+              Once you Catch a pokemon you will see it here! Go play the
+              Guessing Game!
+            </div>
+          </div>
+
+          <div class="contact-strip">
+            <p><strong>Email:</strong> pokepicker@example.com</p>
+            <p><strong>Location:</strong> Houston, TX</p>
+          </div>
+        </section>
+
+        <section id="contact" class="panel section hide">
+          <h2 class="section-title">GET IN TOUCH</h2>
+          <p class="section-lead">
+            Send a message and tell me what features you would want in the app.
+          </p>
+
+          <div class="contact-layout">
+            <form id="contactForm" class="form" novalidate>
+              <label class="label" for="fullName">
+                Full name <span class="required">*</span>
+              </label>
+              <span class="error" id="nameError" aria-live="polite"></span>
+              <input class="input" type="text" id="fullName" name="fullName" />
+
+              <label class="label" for="phone">
+                Phone number <span class="required" id="phoneReq">*</span>
+              </label>
+              <span class="error" id="phoneError" aria-live="polite"></span>
+              <input
+                class="input"
+                type="text"
+                id="phone"
+                name="phone"
+                inputmode="tel"
+              />
+
+              <label class="label" for="email">
+                Email address <span class="required" id="emailReq">*</span>
+              </label>
+              <span class="error" id="emailError" aria-live="polite"></span>
+              <input class="input" type="email" id="email" name="email" />
+
+              <fieldset class="fieldset">
+                <legend class="legend">
+                  How would you like to be contacted
+                  <span class="required">*</span>
+                </legend>
+                <span class="error" id="methodError" aria-live="polite"></span>
+
+                <label class="radio">
+                  <input
+                    type="radio"
+                    name="contactMethod"
+                    value="phone"
+                    id="phonePref"
+                  />
+                  Phone
+                </label>
+
+                <label class="radio">
+                  <input
+                    type="radio"
+                    name="contactMethod"
+                    value="email"
+                    id="emailPref"
+                  />
+                  Email
+                </label>
+              </fieldset>
+
+              <label class="label" for="comments">
+                Comments or questions <span class="required">*</span>
+              </label>
+              <span class="error" id="commentsError" aria-live="polite"></span>
+              <textarea
+                class="textarea"
+                id="comments"
+                name="comments"
+                rows="6"
+              ></textarea>
+
+              <button class="button button-primary" type="submit">
+                Submit
+              </button>
+
+              <p class="thankyou hide" id="thankYou" aria-live="polite"></p>
+            </form>
+
+            <aside class="contact-message">
+              <h3 class="contact-title">What happens next</h3>
+              <p>
+                If your form is valid, you will see a confirmation message with
+                your submitted info.
+              </p>
+              <p>
+                If something is missing, you will see clear errors next to the
+                field that needs fixing.
+              </p>
+            </aside>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 Poke Picker</p>
+        <a class="footer-link" href="#" aria-label="Social link">f</a>
+      </footer>
+    </div>
+  </body>
+</html>

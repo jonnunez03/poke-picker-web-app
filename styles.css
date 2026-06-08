@@ -1,0 +1,503 @@
+:root {
+  --page-bg: #0b0f1a;
+  --panel-bg: #d9d9d9;
+  --text: #111;
+  --muted: #333;
+  --brand: #f5a000;
+  --brand-dark: #c67f00;
+  --card: #ffffff;
+  --border: #2a2a2a;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+body.theme-dark {
+  --panel-bg: #1b1f27;
+  --text: #f2f2f2;
+  --muted: #cfcfcf;
+  --card: #12151b;
+  --border: #3b4250;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--text);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1280px;
+  margin: 0 auto;
+  min-height: 100%;
+  background: transparent;
+}
+
+/* Header and hero */
+.site-header {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    radial-gradient(circle at 30% 20%, #5b5b5b, #2e2e2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-inner {
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+}
+#heroImg {
+  height: 148px;
+}
+
+#heroImg img {
+  border-radius: 50%;
+  background: darkred;
+}
+
+.hero-kicker {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 54px;
+  letter-spacing: 3px;
+  font-weight: 900;
+  text-shadow:
+    -4px 3px 0px rgb(41 67 149),
+    0px 2px 0px rgb(41 67 149),
+    -4px -2px 8px rgb(41 67 149);
+  color: rgb(253 193 5);
+}
+
+.hero-subtitle {
+  margin: 25px auto 0;
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.theme-toggle {
+  position: absolute;
+  right: 18px;
+  bottom: -18px;
+  width: 45px;
+  height: 45px;
+  border-radius: 100%;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.theme-icon {
+  width: 100%;
+  border-radius: 50%;
+}
+
+/* Nav */
+.site-nav {
+  background: var(--brand);
+  padding: 14px 0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-link {
+  color: #111;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Main panels */
+.site-main {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  background: var(--panel-bg);
+}
+
+.panel {
+  width: calc(100% - 120px);
+  margin: 0 auto 22px;
+  padding: 26px 30px;
+  background: var(--panel-bg);
+}
+
+.section-title {
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 44px;
+  letter-spacing: 1px;
+}
+
+.section-lead {
+  margin: 0 auto 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.section-header {
+  background: #5a1f1f;
+  color: #fff;
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  margin: 0 auto 22px;
+  width: calc(100% - 60px);
+}
+
+.section-header .section-title {
+  margin: 0;
+  font-size: 34px;
+}
+
+.section-header .section-lead {
+  margin: 10px 0 0;
+  color: #fff;
+  opacity: 0.9;
+  font-size: 14px;
+}
+
+/* Show and hide */
+.hide {
+  display: none;
+}
+
+/* Buttons and inputs */
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  margin: 12px 0 6px;
+  text-transform: uppercase;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+
+.input-small {
+  width: 120px;
+  margin: 0 auto;
+  display: block;
+  text-align: center;
+}
+
+.button {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.button:hover {
+  filter: brightness(0.98);
+}
+
+.button-primary {
+  width: 100%;
+  margin-top: 14px;
+  background: #0b7776;
+  color: #000;
+}
+
+.button-accent {
+  margin: 14px auto 0;
+  background: var(--brand);
+  border-color: #111;
+}
+
+.button-ghost {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+
+.feature-btn.active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Home game */
+#home {
+  margin: 0 auto auto;
+}
+
+.carousel-wrapper {
+  margin: 10% auto;
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: max-content;
+  animation: scrollLeft 25s linear infinite;
+}
+
+.pokeCard {
+  width: 120px;
+  object-fit: contain;
+}
+
+#caughtPokemon .pokeCard {
+  width: 30%;
+  margin: 0 auto;
+}
+
+.pokeCard img {
+  width: 100%;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-wrapper:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+.carousel-wrapper .carousel-track .pokeCard:hover {
+  width: 200px;
+  cursor: pointer;
+}
+
+.game {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.result {
+  margin: 14px 0 0;
+  min-height: 22px;
+  font-weight: 700;
+}
+
+/* Features */
+.features-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.features-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-card {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.feature-media {
+  height: 180px;
+  border-radius: 10px;
+  border: 2px dashed rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 700;
+}
+
+.feature-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.feature-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.feature-img {
+  width: 50%;
+  height: auto;
+  display: block;
+}
+
+/* About */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.about-text {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+.about-image {
+  height: 260px;
+  border-radius: 14px;
+  padding: 25px;
+  border: 3px solid rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.about-image .pokeCard {
+  width: 200px;
+}
+
+.contact-strip {
+  margin-top: 18px;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* Contact */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 22px;
+  align-items: start;
+}
+
+.form {
+  width: 560px;
+  margin: 0 auto;
+}
+
+.fieldset {
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.legend {
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.radio {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-right: 16px;
+  font-weight: 700;
+}
+
+.required {
+  color: #b30000;
+  font-weight: 900;
+}
+
+.error {
+  display: block;
+  min-height: 18px;
+  font-weight: 800;
+  color: #b30000;
+  margin: 2px 0 6px;
+}
+
+.thankyou {
+  margin: 14px 0 0;
+  font-weight: 900;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--brand);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-footer p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.footer-link {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #111;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 900;
+}
